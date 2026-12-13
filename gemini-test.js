@@ -1,9 +1,9 @@
 // 1. config.json から設定を読み込む（同じ階層にある前提）
 const config = require('./config.json');
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 
 // config.json の中身 (config.gemini) をAPIキーとして使用
-const GeminiAI = new GoogleGenerativeAI(config.gemini);
+const GeminiAI = new GoogleGenAI({ apiKey: config.gemini });
 
 // ==========================================
 // 2. テスト対象のプログラム部分
@@ -11,10 +11,11 @@ const GeminiAI = new GoogleGenerativeAI(config.gemini);
 async function runGemini(prompt) {
     let text;
     try {
-        const model = GeminiAI.getGenerativeModel({ model: "gemini-3.1-flash-lite-preview"});
-        const result = await model.generateContent(prompt);
-        const response = result.response;
-        text = response.text();
+        const response = await GeminiAI.models.generateContent({
+            model: "gemini-3.5-flash-lite",
+            contents: prompt,
+        });
+        text = response.text;
         console.log(`[Gemini-API使用] Geminiからのレスポンスを受信しました。`);
     } catch(err) {
         console.error(`[Gemini-API使用] Geminiからのレスポンスを受信できませんでした\n`, err);

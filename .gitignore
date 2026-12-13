@@ -1,1 +1,4 @@
 config.json
+.idea/*
+.codex
+node_modules/

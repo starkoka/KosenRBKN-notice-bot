@@ -152,11 +152,6 @@ module.exports = [
                             name:"バグの報告先",
                             value:"[Issue](https://github.com/starkoka/KosenRBKN-notice-bot/issues)までお願いします。\nサポート等の詳細は/helpや/admin-helpを実行してください。\n"
                         },
-                        {
-                            name: '実行環境',
-                            value: 'node.js v' + process.versions.node + `\n discord.js v` + version + `\n MongoDB 6.0 Powered by AWS`,
-
-                        },
                     ]
                 )
                 .setTimestamp()
