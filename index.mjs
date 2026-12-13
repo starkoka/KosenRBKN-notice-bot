@@ -79,8 +79,8 @@ client.on("interactionCreate", async(interaction) => {
     }
 });
 
-//現在データを取得
-cron.schedule('* * * * *', async () => {
+//現在データを取得して更新を確認
+const checkUpdate = async () => {
     try{
         const checkWebsite = await fetchWebsite();
         if(checkWebsite.isUpdate) {
@@ -125,7 +125,11 @@ cron.schedule('* * * * *', async () => {
         }
     }
     catch{}
-});
+};
+
+//4月~11月は1分ごと，12月~3月は30分ごとにチェック
+cron.schedule('* * * 4-11 *', checkUpdate, { timezone: 'Asia/Tokyo' });
+cron.schedule('*/30 * * 12,1-3 *', checkUpdate, { timezone: 'Asia/Tokyo' });
 
 //ステータス更新
 cron.schedule('* * * * *', async () => {
