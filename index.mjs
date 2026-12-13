@@ -86,6 +86,7 @@ const checkUpdate = async () => {
         if(checkWebsite.isUpdate) {
             const discriptionByGemini = await gemini.run(`以下にWebサイトのDiffを示すので、変更点を50文字程度で箇条書きで要約してください。余計な文章は入れないことと、適切に改行すること\n\n${checkWebsite.diff}\n\n要約:`);
 
+            const description = `[公式HP](https://official-robocon.com/kosen/)が更新されています。\n\n更新の差分は[こちら](https://kokastar.dev/kosenRBKN-HPDiff.html)から確認できます。`;
             const embed = new EmbedBuilder()
                 .setColor(0x43B07C)
                 .setTitle('HP更新確認')
@@ -94,7 +95,7 @@ const checkUpdate = async () => {
                     iconURL: 'https://cdn.discordapp.com/avatars/1225690618123124736/539e20d2d9e586443173f358989c81b4.webp',
                     url: 'https://github.com/starkoka/KosenRBKN-notice-bot'
                 })
-                .setDescription(`[公式HP](https://official-robocon.com/kosen/)が更新されています。\n\n更新の差分は[こちら](https://kokastar.dev/kosenRBKN-HPDiff.html)から確認できます。`)
+                .setDescription(description)
                 .addFields(
                     [
                         {
@@ -115,10 +116,14 @@ const checkUpdate = async () => {
                 catch{}
             }
 
+            //DM限定で配信停止方法を追記
+            const dmEmbed = EmbedBuilder.from(embed)
+                .setDescription(`${description}\n/send-to-dm false でDMへの配信を停止できます。`);
+
             const users = await find("main","users",{});
             for(const user of users){
                 try{
-                    await (client.users.cache.get(user.userId) ?? await client.users.fetch(user.userId)).send({embeds:[embed]});
+                    await (client.users.cache.get(user.userId) ?? await client.users.fetch(user.userId)).send({embeds:[dmEmbed]});
                 }
                 catch{}
             }
